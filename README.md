@@ -259,19 +259,6 @@ http://localhost:3000/products
 
 ---
 
-# 📸 Demo
-
-> Screenshots demonstrating:
->
-> * Search
-> * Sorting
-> * Pagination
-> * Filters
-> * Loading State
-> * Column Visibility
-> * Bulk Actions
-
----
 
 # 📈 Possible Future Improvements
 
