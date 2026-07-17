@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vigorous-assignment",
+  "homepage": "https://github.com/krishna26605/Vigorous-Assignment",
+  "items": [
+    {
+      "name": "server-data-table",
+      "type": "registry:ui",
+      "title": "Server Data Table",
+      "description": "A high-performance server-side data table with sorting, pagination, multi-select, CSV exports, column visibility, and expandable rows.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/table/server-data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/table/table-loading.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/table/table-toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/table/server-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/table/empty-state.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/table/error-state.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "types/table.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-layout",
+      "type": "registry:ui",
+      "title": "Sidebar Layout",
+      "description": "A responsive sidebar navigation layout with dynamic indicators, mobile bottom-bar fallback, and appearance integration.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/layout/sidebar-layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/theme-toggle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
