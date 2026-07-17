@@ -257,8 +257,31 @@ or
 http://localhost:3000/products
 ```
 
----
+# 📦 Custom Shadcn Registry
 
+This repository is published as a **Shadcn UI Registry** (GitHub-Only). You can install the premium custom components built in this project directly into *any* of your other React/Next.js projects using the `shadcn` CLI.
+
+### Prerequisite
+Ensure Shadcn UI is initialized in your target project:
+```bash
+npx shadcn@latest init
+```
+
+### Install Components
+
+#### 1. Server Data Table
+Installs the complete `ServerDataTable` package (includes pagination, skeletons, toolbar, query types, CSV exports, column visibility, and expandable rows):
+```bash
+npx shadcn@latest add krishna26605/Vigorous-Assignment/server-data-table
+```
+
+#### 2. Sidebar Layout
+Installs the responsive sidebar navigation layout (includes the `SidebarLayout` component and theme switcher integration):
+```bash
+npx shadcn@latest add krishna26605/Vigorous-Assignment/sidebar-layout
+```
+
+---
 
 # 📈 Possible Future Improvements
 
