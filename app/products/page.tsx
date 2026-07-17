@@ -8,7 +8,6 @@ import { productsColumns } from "@/columns/products-columns";
 import { fetchProducts } from "@/lib/api/products";
 import { useTableQueryParams } from "@/hooks/use-table-query-params";
 import { tableQueryKeys } from "@/lib/query-keys";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   Select,
   SelectContent,
@@ -168,15 +167,13 @@ function ProductsTable() {
             Browse, sort, and manage system assets, inventory quantities, and pricing data.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-        </div>
       </div>
 
       {/* Metrics Summary Panels */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-border bg-card/75 dark:bg-card/25 p-5 backdrop-blur-md flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-primary/10 text-primary">
+        {/* Metric 1 */}
+        <div className="rounded-xl border border-border bg-card/50 hover:bg-card hover:shadow-md hover:shadow-primary/5 hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 p-5 backdrop-blur-md flex items-center gap-4 group cursor-pointer">
+          <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
             <Package className="h-5 w-5" />
           </div>
           <div>
@@ -184,8 +181,9 @@ function ProductsTable() {
             <p className="text-2xl font-bold mt-0.5">{data?.totalRecords ?? 0}</p>
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-card/75 dark:bg-card/25 p-5 backdrop-blur-md flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-400">
+        {/* Metric 2 */}
+        <div className="rounded-xl border border-border bg-card/50 hover:bg-card hover:shadow-md hover:shadow-indigo-500/5 hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300 p-5 backdrop-blur-md flex items-center gap-4 group cursor-pointer">
+          <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform duration-300">
             <Layers className="h-5 w-5" />
           </div>
           <div>
@@ -193,8 +191,9 @@ function ProductsTable() {
             <p className="text-2xl font-bold mt-0.5">5 Areas</p>
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-card/75 dark:bg-card/25 p-5 backdrop-blur-md flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-amber-500/10 text-amber-400">
+        {/* Metric 3 */}
+        <div className="rounded-xl border border-border bg-card/50 hover:bg-card hover:shadow-md hover:shadow-amber-500/5 hover:-translate-y-1 hover:border-amber-500/30 transition-all duration-300 p-5 backdrop-blur-md flex items-center gap-4 group cursor-pointer">
+          <div className="p-3 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300">
             <AlertTriangle className="h-5 w-5" />
           </div>
           <div>
@@ -202,8 +201,9 @@ function ProductsTable() {
             <p className="text-2xl font-bold mt-0.5">7 items</p>
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-card/75 dark:bg-card/25 p-5 backdrop-blur-md flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-destructive/10 text-destructive">
+        {/* Metric 4 */}
+        <div className="rounded-xl border border-border bg-card/50 hover:bg-card hover:shadow-md hover:shadow-destructive/5 hover:-translate-y-1 hover:border-destructive/30 transition-all duration-300 p-5 backdrop-blur-md flex items-center gap-4 group cursor-pointer">
+          <div className="p-3 rounded-xl bg-destructive/10 text-destructive group-hover:scale-110 transition-transform duration-300">
             <AlertTriangle className="h-5 w-5" />
           </div>
           <div>
@@ -229,6 +229,7 @@ function ProductsTable() {
           sortBy={sortBy}
           sortOrder={sortOrder}
           visibleColumns={visibleColumns}
+          filters={filters}
           onParamsChange={setQueryParams}
           onRefresh={refetch}
           customFilters={customFiltersNode}

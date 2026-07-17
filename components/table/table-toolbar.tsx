@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Table } from "@tanstack/react-table";
 import {
   Download,
@@ -21,7 +21,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useDebounce } from "@/hooks/use-debounce";
 
 interface TableToolbarProps<TData> {
   table: Table<TData>;
@@ -50,21 +49,48 @@ export function TableToolbar<TData>({
   onBulkExport,
 }: TableToolbarProps<TData>) {
   const [localSearch, setLocalSearch] = useState(search);
-  const debouncedSearch = useDebounce(localSearch, 300);
+  const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const onSearchChangeRef = useRef(onSearchChange);
+
+  // Keep onSearchChange fresh
+  useEffect(() => {
+    onSearchChangeRef.current = onSearchChange;
+  }, [onSearchChange]);
 
   // Sync local search when URL param changes externally (e.g. on reset or direct navigation)
   useEffect(() => {
     setLocalSearch(search);
+    // Clear any pending debounced search if search prop changes externally
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
   }, [search]);
 
-  // Trigger search update when debounced search term updates
+  // Clean up timeout on unmount
   useEffect(() => {
-    if (debouncedSearch !== search) {
-      onSearchChange(debouncedSearch);
+    return () => {
+      if (searchTimeoutRef.current) {
+        clearTimeout(searchTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleSearchChange = (value: string) => {
+    setLocalSearch(value);
+
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
     }
-  }, [debouncedSearch, search, onSearchChange]);
+
+    searchTimeoutRef.current = setTimeout(() => {
+      onSearchChangeRef.current(value);
+    }, 300);
+  };
 
   const handleClearSearch = () => {
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
+    }
     setLocalSearch("");
     onSearchChange("");
   };
@@ -121,7 +147,7 @@ export function TableToolbar<TData>({
             <Input
               placeholder="Search all records..."
               value={localSearch}
-              onChange={(e) => setLocalSearch(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               className="pl-9 pr-8 h-9 border-border bg-card/10 text-xs"
             />
             {localSearch && (

@@ -32,13 +32,13 @@ export function ThemeToggle() {
       variant="outline"
       size="icon"
       onClick={toggleTheme}
-      className="h-9 w-9 rounded-lg border-border hover:bg-muted/40 transition-colors"
+      className="h-9 w-9 rounded-lg border-border hover:bg-muted/40 transition-all group duration-300 active:scale-95"
       title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
     >
       {theme === "light" ? (
-        <Moon className="h-[18px] w-[18px] text-muted-foreground hover:text-foreground transition-colors" />
+        <Moon className="h-[18px] w-[18px] text-muted-foreground hover:text-foreground transition-all duration-300 group-hover:rotate-[20deg] group-hover:scale-110" />
       ) : (
-        <Sun className="h-[18px] w-[18px] text-primary hover:text-primary-foreground transition-colors" />
+        <Sun className="h-[18px] w-[18px] text-primary hover:text-primary-foreground transition-all duration-300 group-hover:rotate-[90deg] group-hover:scale-110" />
       )}
       <span className="sr-only">Toggle Theme</span>
     </Button>

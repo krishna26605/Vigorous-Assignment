@@ -45,6 +45,7 @@ interface ServerDataTableProps<TData, TValue> {
   sortBy: string;
   sortOrder: "asc" | "desc";
   visibleColumns: string[] | null;
+  filters?: Record<string, string>;
   onParamsChange: (params: Partial<TableQueryParams>) => void;
   onRefresh: () => void;
   // Options
@@ -68,6 +69,7 @@ export function ServerDataTable<TData, TValue>({
   sortBy,
   sortOrder,
   visibleColumns,
+  filters,
   onParamsChange,
   onRefresh,
   customFilters,
@@ -159,15 +161,23 @@ export function ServerDataTable<TData, TValue>({
 
   // 6. Handle Reset Filters from empty state
   const handleResetAllFilters = () => {
-    onParamsChange({
+    const resetParams: Partial<TableQueryParams> = {
       search: "",
       page: 1,
       sort_by: "",
       sort_order: "asc",
-      // Remove custom keys
-      role: "",
-      status: "",
-    });
+    };
+
+    if (filters) {
+      Object.keys(filters).forEach((key) => {
+        resetParams[key] = "";
+      });
+    } else {
+      resetParams.role = "";
+      resetParams.status = "";
+    }
+
+    onParamsChange(resetParams);
   };
 
   // Show error view if API request fails

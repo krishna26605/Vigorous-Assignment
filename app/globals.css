@@ -3,65 +3,65 @@
 @tailwind utilities;
 
 :root {
-  --background: 240 10% 4%;
-  --foreground: 0 0% 98%;
+  --background: 222.2 47.4% 9.5%;
+  --foreground: 210 40% 98%;
 
-  --card: 240 10% 6%;
-  --card-foreground: 0 0% 98%;
+  --card: 222.2 47.4% 13.5%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 240 10% 5%;
-  --popover-foreground: 0 0% 98%;
+  --popover: 222.2 47.4% 11.5%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 250 85% 65%;
+  --primary: 250 84% 66%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 240 5% 15%;
-  --secondary-foreground: 0 0% 98%;
+  --secondary: 222.2 47.4% 16.5%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 240 5% 15%;
-  --muted-foreground: 240 5% 65%;
+  --muted: 222.2 47.4% 16.5%;
+  --muted-foreground: 215.4 16.3% 66.9%;
 
-  --accent: 240 5% 15%;
-  --accent-foreground: 0 0% 98%;
+  --accent: 222.2 47.4% 16.5%;
+  --accent-foreground: 210 40% 98%;
 
   --destructive: 0 85% 60%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 240 5% 15%;
-  --input: 240 5% 15%;
-  --ring: 250 85% 65%;
+  --border: 222.2 47.4% 17%;
+  --input: 222.2 47.4% 17%;
+  --ring: 250 84% 66%;
 
-  --radius: 0.75rem;
+  --radius: 0.85rem;
 }
 
 .light {
-  --background: 240 6% 94%;
-  --foreground: 240 10% 4%;
+  --background: 240 5% 98.2%;
+  --foreground: 224 71.4% 4.1%;
 
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 4%;
+  --card-foreground: 224 71.4% 4.1%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 4%;
+  --popover-foreground: 224 71.4% 4.1%;
 
-  --primary: 250 85% 55%;
+  --primary: 250 84% 58%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 240 5% 88%;
-  --secondary-foreground: 240 10% 4%;
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
 
-  --muted: 240 5% 88%;
-  --muted-foreground: 240 5% 30%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
 
-  --accent: 240 5% 88%;
-  --accent-foreground: 240 10% 4%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 240 6% 65%;
-  --input: 240 6% 65%;
-  --ring: 250 85% 55%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 250 84% 58%;
 }
 
 @layer base {
@@ -73,6 +73,35 @@
     color: hsl(var(--foreground));
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.06), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.05), transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .light body::before {
+    background: 
+      radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.03), transparent 50%),
+      radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.02), transparent 55%);
+  }
+
+  body, .bg-card, .bg-background, .border-border, .text-foreground, .text-muted-foreground, .bg-muted, .bg-popover, .text-primary {
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                color 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   /* Premium Scrollbar */
